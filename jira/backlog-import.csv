@@ -1,0 +1,81 @@
+﻿Issue Id,Parent Id,Issue Type,Summary,Description,Priority,Story Points,Labels
+1,,Epic,E1 · İade talebi,İade talebi epic'i. Kaynak: docs/01-BRD.md,,,E1
+2,,Epic,E2 · İade kargosu,İade kargosu epic'i. Kaynak: docs/01-BRD.md,,,E2
+3,,Epic,E3 · Depo kabul ve kalite kontrol,Depo kabul ve kalite kontrol epic'i. Kaynak: docs/01-BRD.md,,,E3
+4,,Epic,E4 · Para iadesi,Para iadesi epic'i. Kaynak: docs/01-BRD.md,,,E4
+5,,Epic,E5 · Takip ve bildirim,Takip ve bildirim epic'i. Kaynak: docs/01-BRD.md,,,E5
+6,,Epic,E6 · Raporlama,Raporlama epic'i. Kaynak: docs/01-BRD.md,,,E6
+101,1,Story,US-01 İade talebi oluşturmak,"Bir müşteri olarak, ""Siparişlerim"" sayfasından iade talebi oluşturmak istiyorum, böylece müşteri hizmetlerini aramadan, istediğim saatte iade başlatabilirim.
+
+Kabul kriterleri:
+1. Given müşterinin 3 ürünlü bir siparişi 5 gün önce teslim edilmiştir, When ""İade et""e basıp 2 ürünü seçer ve onaylar, Then yalnızca seçilen 2 ürün için iade talebi ""Talep alındı"" durumunda oluşur. (BKR-04)
+2. Given müşteri iade edilecek ürünleri seçmiştir, When onay adımına gelir, Then iade edilecek toplam tutar gösterilir. (BKR-05)
+3. Given sipariş henüz ""Teslim edildi"" durumunda değildir, When müşteri siparişi açar, Then ""İade et"" butonu görünmez.
+4. Talep en fazla 4 adımda tamamlanır: ürün seç → neden seç → tutarı onayla → kargo kodunu al. (NFR-01)",High,8,E1 sprint-1
+102,1,Story,US-02 İade nedeni seçmek,"Bir kategori yöneticisi olarak, müşterinin her iade için neden seçmesini istiyorum, böylece ürünlerin neden iade edildiğini analiz edebilirim.
+
+Kabul kriterleri:
+1. Given müşteri iade edilecek ürünü seçmiştir, When neden seçmeden ilerlemeye çalışır, Then ""Lütfen iade nedenini seçiniz"" uyarısı gösterilir.
+2. Neden listesi: Beden küçük · Beden büyük · Ürün görseldekinden farklı · Kusurlu / hasarlı ürün · Yanlış ürün gönderildi · Vazgeçtim · Diğer.
+3. Given ""Diğer"" seçilmiştir, When açıklama 10 karakterden kısadır, Then ilerlenemez.",High,2,E1 sprint-1
+103,1,Story,US-03 Uygun olmayan üründe nedenini görmek,"Bir müşteri olarak, iade edemediğim ürünlerde nedenini açıkça görmek istiyorum, böylece müşteri hizmetlerini arayıp sormam gerekmez.
+
+Kabul kriterleri:
+1. Given ürün 15 gün önce teslim edilmiştir, When müşteri iade ekranını açar, Then ürün seçilemez ve ""14 günlük cayma süresi doldu"" yazar. (BKR-01)
+2. Given ürün iç giyim kategorisindedir, When müşteri ürünü seçer, Then ""Ambalajı açılmamış olmalıdır"" onay kutusu çıkar; işaretlenmeden ilerlenemez. (BKR-02)
+3. Given ürün için açık veya tamamlanmış bir iade talebi vardır, When müşteri iade ekranını açar, Then ürün seçilemez ve ""Bu ürün için zaten iade talebi var"" yazar. (aktivite diyagramından eklendi)",High,3,E1 sprint-1
+104,1,Story,US-04 Talebi iptal etmek,"Bir müşteri olarak, fikrimi değiştirirsem iade talebimi iptal etmek istiyorum, böylece ürünü elimde tutabilirim.
+
+Kabul kriterleri:
+1. Given talep ""Talep alındı"" durumundadır, When müşteri ""Talebi iptal et""e basar ve onaylar, Then talep ""İptal edildi"" olur ve kargo kodu geçersizleşir. (BKR-08)
+2. Given talep ""Kargoda"" durumundadır, When müşteri talebi açar, Then ""İptal et"" butonu görünmez.",Medium,2,E1 sprint-1
+105,2,Story,US-05 Ücretsiz iade kargo kodu almak,"Bir müşteri olarak, iade talebim oluşunca kargo kodu almak istiyorum, böylece kargo ücreti ödemeden ürünü gönderebilirim.
+
+Kabul kriterleri:
+1. Given talep oluşmuştur, When onay ekranı açılır, Then kargo kodu, son kargoya verme tarihi (bugün + 7 gün) ve en yakın kargo şubesi bağlantısı gösterilir. (BKR-09)
+2. Given kargo kodu üretilmiştir, When talep tamamlanır, Then kod e-posta ve SMS ile de gönderilir.
+3. Given kargo firması yanıt vermemektedir, When talep oluşturulur, Then talep yine oluşur ve ""Kargo kodunuz en geç 1 saat içinde SMS ile gelecek"" mesajı gösterilir. (UC-01 istisna akışı 6a)",High,5,E2 sprint-1
+106,3,Story,US-06 Paketi barkodla tanımak,"Bir depo personeli olarak, iade paketinin kargo barkodunu okuttuğumda ilgili talebin açılmasını istiyorum, böylece paketi hangi siparişe ait olduğunu aramakla vakit kaybetmem.
+
+Kabul kriterleri:
+1. Given paket geçerli bir iade kargo koduna sahiptir, When barkod okutulur, Then 2 saniye içinde müşteri adı, sipariş no, iade edilen ürünler ve iade nedenleri görünür ve talep ""Depo kontrolünde"" olur. (NFR-02)
+2. Given barkod hiçbir taleple eşleşmemektedir, When okutulur, Then ""Talep bulunamadı"" uyarısı ve sipariş no ile arama alanı gösterilir.",High,5,E3 sprint-2
+107,3,Story,US-07 Kalite kontrol sonucunu girmek,"Bir depo personeli olarak, her ürün için kalite kontrol sonucunu girmek istiyorum, böylece para iadesi doğru ürünler için yapılır.
+
+Kabul kriterleri:
+1. Given talep ""Depo kontrolünde""dir, When personel tüm ürünleri ""Onay"" olarak işaretler, Then talep ""Onaylandı"" olur.
+2. Given bir ürün kullanılmıştır, When personel ""Red"" seçer, Then gerekçe (Kullanılmış · Etiketi koparılmış · Yıkanmış · Eksik parça) ve en az 1 fotoğraf zorunludur. (BKR-06)
+3. Given 2 ürünlü talepte 1 ürün onaylanmış, 1 ürün reddedilmiştir, When kontrol kaydedilir, Then para iadesi yalnızca onaylanan ürün için başlatılır ve reddedilen ürün ""Müşteriye geri gönderilecek"" listesine düşer.
+4. Given paket depoya ulaşalı 2 iş günü olmuştur ve kontrol yapılmamıştır, When gün sonu gelir, Then depo sorumlusuna uyarı gider. (BKR-06)",High,5,E3 sprint-2
+108,4,Story,US-08 Otomatik para iadesi,"Bir müşteri olarak, iadem onaylandığında paramın beklemeden iade edilmesini istiyorum, böylece haftalarca beklemem.
+
+Kabul kriterleri:
+1. Given talep ""Onaylandı"" durumuna geçmiştir, When en geç 1 iş günü dolmadan, Then onaylanan ürünlerin tutarı ödemenin yapıldığı karta iade edilir ve talep ""Para iade edildi"" olur. (BKR-07)
+2. Given ödeme sistemi hata döndürmüştür, When iade denenir, Then sistem 3 kez yeniden dener; yine başarısızsa talep ""İade hatası"" olur ve finans listesine düşer. (US-09)
+3. Given sipariş kapıda ödemeyle alınmıştır, When talep onaylanır, Then otomatik iade yapılmaz; talep finans listesine ""Manuel iade gerekli"" notuyla düşer. (Açık soru S3 kapanana kadar geçici çözüm)",High,8,E4 sprint-2
+113,4,Story,US-13 Kampanyalı siparişte kısmi iade tutarı,"Bir finans uzmanı olarak, kampanyalı siparişlerde kısmi iade tutarının kurala göre hesaplanmasını istiyorum, böylece müşteriye fazla veya eksik para iade edilmez.
+
+Kabul kriterleri:
+1. Given 600 TL ve 400 TL'lik iki üründen oluşan siparişe sepette %20 indirim uygulanmış ve 800 TL ödenmiştir, When 600 TL'lik ürün iade edilir, Then iade tutarı 480 TL olarak hesaplanır (600 × 800 / 1000). (BKR-05)
+2. Given siparişte kargo ücreti ödenmiştir, When siparişin tüm ürünleri ""Kusurlu"" veya ""Yanlış ürün"" nedeniyle iade edilir, Then kargo ücreti de iade edilir.",Medium,5,E4 sprint-3
+109,4,Story,US-09 Başarısız iadeleri listelemek,"Bir finans uzmanı olarak, otomatik yapılamayan iadeleri tek listede görmek istiyorum, böylece hiçbir müşterinin parası unutulmaz.
+
+Kabul kriterleri:
+1. Given ""İade hatası"" veya ""Manuel iade gerekli"" durumunda talepler vardır, When finans listesi açılır, Then talep no, müşteri, tutar, hata nedeni ve bekleme süresi listelenir; en uzun bekleyen en üstte.
+2. Given finans iadeyi elle yapmıştır, When ""Elle tamamlandı"" işaretlenir, Then talep ""Para iade edildi"" olur ve müşteriye bildirim gider.",Medium,3,E4 sprint-3
+110,5,Story,US-10 İade durumunu takip etmek,"Bir müşteri olarak, iademin hangi aşamada olduğunu görmek istiyorum, böylece müşteri hizmetlerini aramam gerekmez.
+
+Kabul kriterleri:
+1. Given müşterinin açık bir iade talebi vardır, When ""İadelerim"" sayfasını açar, Then talebin durumu, geçtiği adımlar ve tarihleri zaman çizelgesi olarak görünür.
+2. Durum adları ve mesajları durum diyagramındaki tabloyla aynıdır → [03-UML.md](03-UML.md#4-durum-diyagramı--iade-talebinin-yaşam-döngüsü)",High,3,E5 sprint-3
+111,5,Story,US-11 Bildirim almak,"Bir müşteri olarak, iademin durumu değiştiğinde haberdar olmak istiyorum, böylece uygulamayı sürekli kontrol etmem.
+
+Kabul kriterleri:
+1. Given talebin durumu değişmiştir, When değişiklik kaydedilir, Then durum tablosunda belirtilen kanaldan (e-posta / SMS / uygulama içi) bildirim gönderilir.
+2. Given müşteri SMS iznini kapatmıştır, When bildirim gönderilir, Then SMS gönderilmez, yalnızca e-posta gider.",Medium,3,E5 sprint-3
+112,6,Story,US-12 İade nedenleri raporu,"Bir kategori yöneticisi olarak, ürün bazında iade nedenlerini görmek istiyorum, böylece beden tablosu veya ürün görseli sorunlarını fark edip düzeltebilirim.
+
+Kabul kriterleri:
+1. Given tarih aralığı ve kategori seçilmiştir, When rapor çalıştırılır, Then ürün, satış adedi, iade adedi, iade oranı ve en sık iade nedeni listelenir.
+2. Given bir ürünün iade oranı %30'un üzerindedir, When rapor açılır, Then ürün kırmızı ile işaretlenir.
+3. Rapor Excel olarak indirilebilir.",Medium,5,E6 sprint-3
